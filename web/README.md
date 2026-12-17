@@ -1,18 +1,7 @@
-# Paper 2: Hasil Eksperimen SER Multi-Kanal
+# Paper 2: Aplikasi Hasil SER Multi-Kanal
 
-Situs statis yang menampilkan hasil eksperimen Paper 2 (ablasi B1–B4, F1 per emosi, relevansi kanal, metode, dan keterbatasan).
+Situs statis satu halaman untuk Paper 2: penjelasan, input dan output (simulasi prediksi dari confusion matrix B4), proses pelatihan, pembuat, kegunaan, dan halaman jelajahi untuk membandingkan kondisi B1–B4.
 
-## Deploy ke Vercel
+Tidak ada build step. Untuk deploy di Vercel, atur Root Directory ke `web`, lalu deploy dengan Framework Preset *Other*.
 
-Cara 1, lewat CLI:
-
-    npm i -g vercel
-    cd paper2-web
-    vercel          # ikuti prompt, pilih preview
-    vercel --prod   # deploy produksi
-
-Cara 2, lewat dashboard: buat project baru di vercel.com, unggah folder ini (atau hubungkan repo GitHub), lalu deploy. Tidak ada build step; Vercel langsung menyajikan index.html.
-
-## Catatan
-
-Situs ini tidak menjalankan model. ResNet50V2 dan TensorFlow terlalu besar untuk fungsi serverless Vercel, sehingga halaman hanya menampilkan angka hasil yang sudah dihitung.
+Model tidak dijalankan di browser. Semua angka dihitung dari arsip hasil eksperimen.
