@@ -130,6 +130,104 @@
   .warn{border-left:4px solid var(--a4)}
   footer{margin-top:40px;color:var(--muted);font-size:.85rem;text-align:center}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ===== v2: tampilan berwarna ===== */
+  :root{ --bg: linear-gradient(135deg,#5b5cf0 0%,#8e44ec 35%,#ec4899 70%,#f59e0b 100%); }
+  html{ background: linear-gradient(135deg,#5b5cf0 0%,#8e44ec 35%,#ec4899 70%,#f59e0b 100%) fixed; min-height:100%; }
+  body{ background: transparent !important; color:#1b1f3b !important; min-height:100vh; }
+  body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background: radial-gradient(900px 500px at 15% 10%, rgba(45,212,191,.35), transparent 60%),
+                radial-gradient(800px 500px at 90% 80%, rgba(56,189,248,.35), transparent 60%); }
+  .topbar{ background: linear-gradient(90deg,rgba(30,27,75,.92),rgba(88,28,135,.88)) !important; border-bottom:0 !important; box-shadow:0 8px 24px -12px rgba(0,0,0,.4); }
+  .brand{ color:#fde68a !important; text-shadow:0 2px 12px rgba(0,0,0,.35); }
+  .tab{ color:#e0e7ff !important; }
+  .tab:hover{ background: rgba(255,255,255,.14) !important; color:#fff !important; }
+  .tab[aria-selected="true"]{ background: linear-gradient(90deg,#f59e0b,#ec4899) !important; color:#fff !important; }
+  .card{ background: rgba(255,255,255,.94) !important; border:0 !important; box-shadow: 0 18px 40px -18px rgba(30,27,75,.45) !important; position:relative; }
+  .card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; border-radius:18px 0 0 18px; background: linear-gradient(180deg,#6366f1,#ec4899,#f59e0b); }
+  .card.warn::before{ background: linear-gradient(180deg,#f97316,#ef4444); }
+  .sec-title{ color:#fff !important; text-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .sec-title::before{ background: linear-gradient(180deg,#fde68a,#f472b6) !important; }
+  .muted{ color:#4b5275 !important; }
+  .note,.small{ color:#4b5275; }
+  h1,h2,h3{ color:#1b1f3b; }
+  .hero{ background: linear-gradient(120deg,#0ea5e9 0%,#6366f1 40%,#d946ef 75%,#f97316 100%) !important; }
+  .kpi .v{ background: linear-gradient(90deg,#6366f1,#ec4899) !important; -webkit-background-clip:text; background-clip:text; }
+  .kpi::before{ background: linear-gradient(90deg,#6366f1,#ec4899,#f59e0b) !important; }
+  .btn{ background: linear-gradient(90deg,#fde68a,#f9a8d4) !important; color:#1e1b4b !important; }
+  .btn.ghost{ background: rgba(255,255,255,.18) !important; color:#fff !important; }
+  .chip{ background: linear-gradient(90deg,#e0e7ff,#fce7f3) !important; color:#4338ca !important; }
+  .chip.g{ background: linear-gradient(90deg,#d1fae5,#cffafe) !important; color:#047857 !important; }
+  .chip.o{ background: linear-gradient(90deg,#ffedd5,#fee2e2) !important; color:#c2410c !important; }
+  .emo{ color:#1b1f3b !important; background:#fff !important; }
+  .emo[aria-pressed="true"]{ background: linear-gradient(90deg,#6366f1,#ec4899) !important; color:#fff !important; }
+  .steps li{ background: rgba(255,255,255,.96) !important; }
+  .steps .num{ background: linear-gradient(135deg,#6366f1,#ec4899) !important; }
+  .seg{ background:#fff !important; }
+  .seg button{ color:#4b5275 !important; }
+  .seg button[aria-pressed="true"]{ background: linear-gradient(90deg,#6366f1,#ec4899) !important; color:#fff !important; }
+  th{ color:#4b5275 !important; }
+  td,th{ color:#1b1f3b; }
+  select,input[type="search"],input[type="url"],input[type="text"]{ background:#fff !important; color:#1b1f3b !important; border:1px solid #c7d2fe !important; }
+  footer{ color:#fff !important; opacity:.9; }
+  .node{ box-shadow: 0 14px 30px -14px rgba(30,27,75,.6) !important; }
+  .use .ic{ box-shadow: 0 10px 20px -10px rgba(0,0,0,.35); }
+  .avatar{ box-shadow: 0 12px 24px -12px rgba(0,0,0,.4); }
+  /* ===== coba aplikasi ===== */
+  .stepper{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:6px 0 18px; }
+  .stepper .st{ background: rgba(255,255,255,.18); color:#fff; border-radius:14px; padding:10px 12px; display:flex; gap:10px; align-items:center; font-weight:600; border:1px solid rgba(255,255,255,.35); }
+  .stepper .st .n{ width:28px; height:28px; border-radius:50%; background:#fff; color:#4338ca; display:flex; align-items:center; justify-content:center; font-weight:800; flex:0 0 auto; }
+  .stepper .st.on{ background: linear-gradient(90deg,#f59e0b,#ec4899); border-color:transparent; box-shadow:0 10px 24px -12px #000; }
+  .stepper .st.done .n{ background:#22c55e; color:#fff; }
+  @media (max-width:720px){ .stepper{ grid-template-columns:1fr 1fr; } }
+  .flow-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width:820px){ .flow-grid{ grid-template-columns:1fr; } }
+  .drop{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:150px; border:2px dashed #a5b4fc; border-radius:16px; background: linear-gradient(135deg,#eef2ff,#fdf2f8); cursor:pointer; text-align:center; padding:18px; transition:.2s; color:#1b1f3b; }
+  .drop:hover,.drop.over{ border-color:#ec4899; background: linear-gradient(135deg,#fdf2f8,#fff7ed); transform:translateY(-1px); }
+  .drop b{ font-size:1.05rem; color:#4338ca; }
+  .drop span{ color:#4b5275; font-size:.86rem; }
+  .linkbox{ display:flex; flex-direction:column; gap:8px; }
+  .linkbox .row{ display:flex; gap:8px; }
+  .linkbox input{ flex:1; min-width:0; }
+  .pill-btn{ border:0; cursor:pointer; padding:10px 14px; border-radius:12px; font-weight:700; color:#fff; background: linear-gradient(90deg,#6366f1,#ec4899); }
+  .pill-btn:disabled{ opacity:.5; cursor:not-allowed; }
+  .pill-btn.alt{ background: linear-gradient(90deg,#0ea5e9,#22c55e); }
+  .modes{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .mode{ border:2px solid #c7d2fe; border-radius:14px; padding:12px; cursor:pointer; background:#fff; color:#1b1f3b; text-align:left; font:inherit; }
+  .mode[aria-pressed="true"]{ border-color:#ec4899; background: linear-gradient(135deg,#eef2ff,#fdf2f8); box-shadow:0 10px 20px -14px #ec4899; }
+  .mode b{ display:block; color:#4338ca; margin-bottom:4px; }
+  .mode span{ font-size:.85rem; color:#4b5275; }
+  .stages{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .stages li{ display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:#f5f3ff; color:#1b1f3b; border:1px solid #ddd6fe; transition:.3s; }
+  .stages li .dot{ width:22px; height:22px; border-radius:50%; background:#c4b5fd; flex:0 0 auto; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:800; }
+  .stages li.active{ background: linear-gradient(90deg,#fef3c7,#fce7f3); border-color:#f9a8d4; }
+  .stages li.active .dot{ background:#ec4899; animation: pulse 1s infinite; }
+  .stages li.done .dot{ background:#22c55e; }
+  .stages li.done{ background:#ecfdf5; border-color:#a7f3d0; }
+  .stages li.err .dot{ background:#ef4444; }
+  .stages li.err{ background:#fef2f2; border-color:#fecaca; }
+  .stages li.skip{ opacity:.6; }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(236,72,153,.6);} 50%{ box-shadow:0 0 0 8px rgba(236,72,153,0);} }
+  .bigbar{ height:12px; border-radius:999px; background:#e0e7ff; overflow:hidden; margin:12px 0; }
+  .bigbar > div{ height:100%; width:0; background: linear-gradient(90deg,#6366f1,#ec4899,#f59e0b); transition:width .4s; }
+  .notice{ border-radius:12px; padding:10px 12px; font-size:.9rem; margin-top:10px; }
+  .notice.info{ background:#eef2ff; color:#3730a3; }
+  .notice.ok{ background:#ecfdf5; color:#065f46; }
+  .notice.err{ background:#fef2f2; color:#991b1b; }
+  .notice.warn{ background:#fffbeb; color:#92400e; }
+  .imgs{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .imgs figure{ margin:0; border-radius:12px; overflow:hidden; background:#111; }
+  .imgs img{ display:block; width:100%; height:auto; }
+  .imgs figcaption{ font-size:.75rem; color:#fff; background: linear-gradient(90deg,#6366f1,#ec4899); padding:4px 8px; text-align:center; }
+  @media (max-width:720px){ .imgs{ grid-template-columns:1fr 1fr; } }
+  canvas.viz{ width:100%; display:block; border-radius:12px; background: linear-gradient(135deg,#1e1b4b,#4c1d95); }
+  .probs .row{ display:grid; grid-template-columns:96px 1fr 58px; gap:10px; align-items:center; margin:7px 0; color:#1b1f3b; }
+  .probs .fill{ background: linear-gradient(90deg,#6366f1,#ec4899) !important; }
+  .probs .row.top .fill{ background: linear-gradient(90deg,#22c55e,#eab308) !important; }
+  .probs .row.top{ font-weight:700; }
+  .topcard{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .topcard .big{ font-size:2rem; font-weight:800; background: linear-gradient(90deg,#f59e0b,#ec4899,#6366f1); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
 </style>
 </head>
 <body>
@@ -164,6 +262,94 @@
       <div class="card"><h3>Input → Output</h3><p class="muted small">Dari audio 3 detik ke probabilitas 8 emosi. Coba langsung di simulasi.</p></div>
       <div class="card"><h3>Proses</h3><p class="muted small">Enam tahap dari data mentah sampai model terlatih.</p></div>
       <div class="card"><h3>Jelajahi</h3><p class="muted small">Bandingkan empat kondisi, confusion matrix, dan metrik per emosi.</p></div>
+    </div>
+  </section>
+
+
+  <!-- COBA APLIKASI -->
+  <section id="coba" data-view hidden>
+    <div class="sec-title">Coba aplikasinya</div>
+    <div class="stepper" id="stepper">
+      <div class="st on" data-s="1"><span class="n">1</span>Pilih sumber</div>
+      <div class="st" data-s="2"><span class="n">2</span>Pilih model</div>
+      <div class="st" data-s="3"><span class="n">3</span>Proses</div>
+      <div class="st" data-s="4"><span class="n">4</span>Hasil</div>
+    </div>
+
+    <div class="flow-grid">
+      <div class="card">
+        <h3>1 · Sumber audio</h3>
+        <p class="muted small" style="margin-top:0">Unggah file WAV, atau tempel tautan file audio publik. Audio dipotong atau dipad menjadi 3 detik.</p>
+        <label class="drop" id="drop" tabindex="0">
+          <input type="file" id="file" accept=".wav,audio/wav" hidden>
+          <b>Telusuri atau seret file WAV ke sini</b>
+          <span>Maksimal 5 MB</span>
+        </label>
+        <div class="linkbox" style="margin-top:12px">
+          <div class="row">
+            <input type="url" id="url" placeholder="https://contoh.com/suara.wav" aria-label="Tautan audio">
+            <button class="pill-btn alt" id="urlBtn">Ambil tautan</button>
+          </div>
+          <span class="note">Tautan diambil browser untuk pratinjau. Jika diblokir, server akan mengambilnya saat dijalankan.</span>
+        </div>
+        <div id="src-info"></div>
+      </div>
+
+      <div class="card">
+        <h3>2 · Pilih model</h3>
+        <div class="modes" role="group" aria-label="Mode model">
+          <button class="mode" data-mode="pre" aria-pressed="true"><b>Pakai model terlatih</b><span>Cepat. Langsung prediksi dengan bobot yang sudah jadi. Tidak ada training.</span></button>
+          <button class="mode" data-mode="train" aria-pressed="false"><b>Latih ulang</b><span>Lama. Membuat model baru di folder terpisah. Model terlatih tidak diubah.</span></button>
+        </div>
+        <div style="margin-top:12px">
+          <label class="small muted" for="runSel">Model yang dipakai</label>
+          <select id="runSel" style="width:100%;margin-top:4px"><option value="pretrained">Model terlatih (Paper 2, B4)</option></select>
+        </div>
+        <div id="model-info" class="notice info" style="margin-top:12px">Memeriksa server…</div>
+        <div id="train-box" hidden>
+          <div class="bigbar"><div id="train-bar"></div></div>
+          <div class="small" id="train-txt"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3 · Proses</h3>
+        <ol class="stages" id="stages">
+          <li data-k="read"><span class="dot">1</span>Membaca file audio</li>
+          <li data-k="prep"><span class="dot">2</span>Potong atau pad menjadi 3 detik, mono 22.050 Hz</li>
+          <li data-k="spec"><span class="dot">3</span>Membuat 4 spektrogram (Mel, MFCC, CQT, Chroma)</li>
+          <li data-k="dip"><span class="dot">4</span>CLAHE dan unsharp masking per kanal</li>
+          <li data-k="fuse"><span class="dot">5</span>Menggabung menjadi tensor 224×224×4</li>
+          <li data-k="infer"><span class="dot">6</span>ResNet50V2 → SE → BiGRU → softmax 8 emosi</li>
+        </ol>
+        <div class="bigbar"><div id="run-bar"></div></div>
+        <button class="pill-btn" id="runBtn" disabled>Jalankan</button>
+        <div style="margin-top:10px">
+          <label class="small muted" for="demoSel">Atau lihat contoh dari hasil eksperimen tersimpan:</label>
+          <div class="row" style="display:flex;gap:8px;margin-top:4px">
+            <select id="demoSel" style="flex:1"></select>
+            <button class="pill-btn alt" id="demoBtn">Lihat contoh</button>
+          </div>
+        </div>
+        <div id="run-msg"></div>
+      </div>
+
+      <div class="card" id="result-card" style="display:none">
+        <h3>4 · Hasil</h3>
+        <div class="topcard" id="top-box"></div>
+        <div class="probs" id="probs" style="margin-top:12px"></div>
+        <div class="sec-title" style="font-size:1rem;margin:16px 0 8px;color:#1b1f3b;text-shadow:none">Spektrogram yang sudah ditingkatkan</div>
+        <div class="imgs" id="imgs"></div>
+        <div style="margin-top:14px"><button class="pill-btn alt" id="dlBtn">Unduh hasil (JSON)</button></div>
+      </div>
+    </div>
+
+    <div class="sec-title">Preview spektrogram dari file Anda</div>
+    <div class="card">
+      <canvas class="viz" id="wave" height="90"></canvas>
+      <div style="height:10px"></div>
+      <canvas class="viz" id="spec" height="220"></canvas>
+      <p class="note" style="margin-bottom:0">Preview ini dihitung di browser dengan STFT biasa. Input model yang sebenarnya (Mel, MFCC, CQT, Chroma) dihitung di server.</p>
     </div>
   </section>
 
@@ -324,6 +510,7 @@
 <div class="tip" id="tip" role="status"></div>
 
 <script>
+window.SER_API = window.SER_API || ''; // isi dengan URL backend, misalnya https://ser-api.example.com
 const DATA = {"classes": ["neutral", "calm", "happy", "sad", "angry", "fearful", "disgust", "surprised"], "classLabels": ["Neutral", "Calm", "Happy", "Sad", "Angry", "Fearful", "Disgust", "Surprised"], "conditions": {"B1": {"desc": "Mel saja tanpa peningkatan citra dan tanpa augmentasi (baseline satu kanal).", "acc": 79.17, "correct": 171, "macroF1": 78.47617684614507, "weightedF1": 79.28236827233414, "ci": [73.26, 84.05], "cm": [[9, 2, 2, 0, 0, 1, 0, 0], [2, 22, 2, 0, 0, 2, 0, 0], [1, 0, 22, 0, 0, 4, 1, 1], [1, 2, 2, 21, 2, 0, 1, 0], [0, 0, 3, 0, 22, 0, 2, 2], [0, 0, 1, 3, 0, 25, 0, 0], [0, 0, 0, 1, 1, 1, 26, 0], [0, 0, 2, 1, 0, 2, 0, 24]], "perClass": {"neutral": {"f1": 0.6666666666666666, "precision": 0.6923076923076923, "recall": 0.6428571428571429, "support": 14}, "calm": {"f1": 0.8148148148148148, "precision": 0.8461538461538461, "recall": 0.7857142857142857, "support": 28}, "happy": {"f1": 0.6984126984126984, "precision": 0.6470588235294118, "recall": 0.7586206896551724, "support": 29}, "sad": {"f1": 0.7636363636363637, "precision": 0.8076923076923077, "recall": 0.7241379310344828, "support": 29}, "angry": {"f1": 0.8148148148148148, "precision": 0.88, "recall": 0.7586206896551724, "support": 29}, "fearful": {"f1": 0.78125, "precision": 0.7142857142857143, "recall": 0.8620689655172413, "support": 29}, "disgust": {"f1": 0.8813559322033898, "precision": 0.8666666666666667, "recall": 0.896551724137931, "support": 29}, "surprised": {"f1": 0.8571428571428571, "precision": 0.8888888888888888, "recall": 0.8275862068965517, "support": 29}}}, "B2": {"desc": "Mel dengan peningkatan citra dan augmentasi.", "acc": 78.24, "correct": 169, "macroF1": 76.80561227139418, "weightedF1": 77.9202150636255, "ci": [72.27, 83.22], "cm": [[9, 1, 3, 1, 0, 0, 0, 0], [1, 26, 0, 1, 0, 0, 0, 0], [2, 0, 24, 1, 0, 0, 0, 2], [3, 3, 2, 16, 0, 3, 2, 0], [0, 0, 2, 0, 21, 0, 3, 3], [1, 0, 4, 2, 0, 20, 1, 1], [0, 1, 1, 0, 2, 0, 25, 0], [0, 0, 0, 0, 0, 1, 0, 28]], "perClass": {"neutral": {"f1": 0.6, "precision": 0.5625, "recall": 0.6428571428571429, "support": 14}, "calm": {"f1": 0.8813559322033898, "precision": 0.8387096774193549, "recall": 0.9285714285714286, "support": 28}, "happy": {"f1": 0.7384615384615385, "precision": 0.6666666666666666, "recall": 0.8275862068965517, "support": 29}, "sad": {"f1": 0.64, "precision": 0.7619047619047619, "recall": 0.5517241379310345, "support": 29}, "angry": {"f1": 0.8076923076923077, "precision": 0.9130434782608695, "recall": 0.7241379310344828, "support": 29}, "fearful": {"f1": 0.7547169811320755, "precision": 0.8333333333333334, "recall": 0.6896551724137931, "support": 29}, "disgust": {"f1": 0.8333333333333334, "precision": 0.8064516129032258, "recall": 0.8620689655172413, "support": 29}, "surprised": {"f1": 0.8888888888888888, "precision": 0.8235294117647058, "recall": 0.9655172413793104, "support": 29}}}, "B3": {"desc": "Empat kanal tanpa peningkatan citra dan tanpa augmentasi.", "acc": 61.57, "correct": 133, "macroF1": 59.04399524225445, "weightedF1": 60.97333701161164, "ci": [54.94, 67.81], "cm": [[3, 1, 1, 3, 5, 0, 1, 0], [1, 23, 0, 4, 0, 0, 0, 0], [1, 0, 15, 2, 6, 3, 2, 0], [1, 6, 3, 14, 0, 3, 2, 0], [0, 0, 3, 0, 21, 0, 1, 4], [0, 1, 4, 3, 1, 17, 2, 1], [0, 0, 3, 3, 2, 0, 21, 0], [0, 0, 0, 0, 5, 3, 2, 19]], "perClass": {"neutral": {"f1": 0.3, "precision": 0.5, "recall": 0.21428571428571427, "support": 14}, "calm": {"f1": 0.7796610169491526, "precision": 0.7419354838709677, "recall": 0.8214285714285714, "support": 28}, "happy": {"f1": 0.5172413793103449, "precision": 0.5172413793103449, "recall": 0.5172413793103449, "support": 29}, "sad": {"f1": 0.4827586206896552, "precision": 0.4827586206896552, "recall": 0.4827586206896552, "support": 29}, "angry": {"f1": 0.6086956521739131, "precision": 0.525, "recall": 0.7241379310344828, "support": 29}, "fearful": {"f1": 0.6181818181818182, "precision": 0.6538461538461539, "recall": 0.5862068965517241, "support": 29}, "disgust": {"f1": 0.7, "precision": 0.6774193548387096, "recall": 0.7241379310344828, "support": 29}, "surprised": {"f1": 0.7169811320754716, "precision": 0.7916666666666666, "recall": 0.6551724137931034, "support": 29}}}, "B4": {"desc": "Empat kanal dengan peningkatan citra dan augmentasi (usulan paper).", "acc": 82.41000000000001, "correct": 178, "macroF1": 82.27246767870425, "weightedF1": 82.50234018364637, "ci": [76.78, 86.91], "cm": [[11, 3, 0, 0, 0, 0, 0, 0], [1, 26, 0, 1, 0, 0, 0, 0], [2, 0, 23, 2, 0, 0, 0, 2], [0, 1, 3, 22, 0, 1, 2, 0], [0, 0, 4, 0, 23, 0, 1, 1], [0, 0, 3, 5, 0, 21, 0, 0], [0, 1, 0, 0, 1, 1, 26, 0], [0, 0, 1, 0, 0, 2, 0, 26]], "perClass": {"neutral": {"f1": 0.7857142857142857, "precision": 0.7857142857142857, "recall": 0.7857142857142857, "support": 14}, "calm": {"f1": 0.8813559322033898, "precision": 0.8387096774193549, "recall": 0.9285714285714286, "support": 28}, "happy": {"f1": 0.7301587301587301, "precision": 0.6764705882352942, "recall": 0.7931034482758621, "support": 29}, "sad": {"f1": 0.7457627118644068, "precision": 0.7333333333333333, "recall": 0.7586206896551724, "support": 29}, "angry": {"f1": 0.8679245283018868, "precision": 0.9583333333333334, "recall": 0.7931034482758621, "support": 29}, "fearful": {"f1": 0.7777777777777778, "precision": 0.84, "recall": 0.7241379310344828, "support": 29}, "disgust": {"f1": 0.896551724137931, "precision": 0.896551724137931, "recall": 0.896551724137931, "support": 29}, "surprised": {"f1": 0.896551724137931, "precision": 0.896551724137931, "recall": 0.896551724137931, "support": 29}}}}, "channel": {"neutral": {"mel": 0.6388, "mfcc": 1.0, "cqt": 0.1584, "chroma": 0.5991}, "calm": {"mel": 1.0, "mfcc": 0.9163, "cqt": 0.1323, "chroma": 0.2153}, "happy": {"mel": 1.0, "mfcc": 0.9313, "cqt": 0.1433, "chroma": 0.2717}, "sad": {"mel": 0.7631, "mfcc": 1.0, "cqt": 0.1438, "chroma": 0.4291}, "angry": {"mel": 1.0, "mfcc": 0.8599, "cqt": 0.131, "chroma": 0.2835}, "fearful": {"mel": 0.7828, "mfcc": 1.0, "cqt": 0.1253, "chroma": 0.4386}, "disgust": {"mel": 1.0, "mfcc": 0.8766, "cqt": 0.1329, "chroma": 0.2524}, "surprised": {"mel": 1.0, "mfcc": 0.8052, "cqt": 0.1167, "chroma": 0.2809}}};
 
 /* ---------- helpers ---------- */
@@ -334,7 +521,7 @@ const CL = DATA.classes, CLID = DATA.classLabels;
 
 /* ---------- tabs / navigation ---------- */
 const VIEWS = [
-  ['beranda','Beranda'],['penjelasan','Penjelasan'],['input','Input → Output'],
+  ['beranda','Beranda'],['coba','Coba Aplikasi'],['penjelasan','Penjelasan'],['input','Simulasi'],
   ['proses','Proses'],['pembuat','Pembuat'],['kegunaan','Kegunaan'],['jelajahi','Jelajahi']
 ];
 const tabsEl = $('#tabs');
@@ -530,6 +717,353 @@ function renderChan(){
 renderBrowse();
 renderChan();
 show(location.hash.slice(1) || 'beranda');
+
+/* ================= COBA APLIKASI ================= */
+(function(){
+  const API = (window.SER_API || '').replace(/\/$/, '');
+  const apiOn = !!API;
+  const S = { file:null, url:'', decoded:null, mode:'pre', result:null, runId:null };
+  const $$ = s => document.querySelector(s);
+
+  function setStep(n){
+    document.querySelectorAll('#stepper .st').forEach(el => {
+      const k = +el.dataset.s;
+      el.classList.toggle('on', k === n);
+      el.classList.toggle('done', k < n);
+    });
+  }
+  function notice(el, kind, html){ el.innerHTML = `<div class="notice ${kind}">${html}</div>`; }
+  function setStage(k, state){
+    const li = document.querySelector(`#stages li[data-k="${k}"]`);
+    if(!li) return;
+    li.classList.remove('active','done','err','skip');
+    if(state) li.classList.add(state);
+  }
+  function resetStages(){ document.querySelectorAll('#stages li').forEach(li => li.classList.remove('active','done','err','skip')); }
+  function setBar(id, p){ $$(id).style.width = Math.max(0, Math.min(100, p)) + '%'; }
+
+  /* ---- FFT dan STFT untuk preview ---- */
+  function fft(re, im){
+    const n = re.length;
+    for(let i=1, j=0; i<n; i++){
+      let bit = n >> 1;
+      for(; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if(i < j){ [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+    }
+    for(let len=2; len<=n; len<<=1){
+      const ang = -2*Math.PI/len, wr = Math.cos(ang), wi = Math.sin(ang);
+      for(let i=0; i<n; i+=len){
+        let cr = 1, ci = 0;
+        for(let k=0; k<len/2; k++){
+          const ar = re[i+k+len/2]*cr - im[i+k+len/2]*ci;
+          const ai = re[i+k+len/2]*ci + im[i+k+len/2]*cr;
+          re[i+k+len/2] = re[i+k] - ar; im[i+k+len/2] = im[i+k] - ai;
+          re[i+k] += ar; im[i+k] += ai;
+          const nr = cr*wr - ci*wi; ci = cr*wi + ci*wr; cr = nr;
+        }
+      }
+    }
+  }
+  function stft(data, n=1024, hop=256){
+    const frames = Math.max(1, Math.floor((data.length - n) / hop) + 1);
+    const bins = n/2;
+    const out = new Float32Array(frames * bins);
+    const win = new Float64Array(n).map((_, i) => 0.5 - 0.5*Math.cos(2*Math.PI*i/(n-1)));
+    const re = new Float64Array(n), im = new Float64Array(n);
+    for(let f=0; f<frames; f++){
+      for(let i=0;i<n;i++){ re[i] = (data[f*hop+i]||0)*win[i]; im[i] = 0; }
+      fft(re, im);
+      for(let b=0;b<bins;b++){ out[f*bins+b] = Math.hypot(re[b], im[b]); }
+    }
+    return { out, frames, bins };
+  }
+  function cmap(t){
+    const stops = [[11,16,32],[79,70,229],[6,182,212],[250,204,21],[255,255,255]];
+    const x = Math.max(0, Math.min(1, t)) * (stops.length-1);
+    const i = Math.min(stops.length-2, Math.floor(x)), f = x - i;
+    const a = stops[i], b = stops[i+1];
+    return a.map((v,k) => Math.round(v + (b[k]-v)*f));
+  }
+  function drawWave(audio){
+    const c = $$('#wave'), g = c.getContext('2d');
+    c.width = c.clientWidth * devicePixelRatio; c.height = 90 * devicePixelRatio;
+    g.clearRect(0,0,c.width,c.height);
+    const d = audio.getChannelData(0), W = c.width, H = c.height, step = Math.max(1, Math.floor(d.length / W));
+    const grad = g.createLinearGradient(0,0,W,0);
+    grad.addColorStop(0,'#22d3ee'); grad.addColorStop(.5,'#a78bfa'); grad.addColorStop(1,'#f472b6');
+    g.fillStyle = grad;
+    for(let x=0; x<W; x++){
+      let mn=1, mx=-1;
+      for(let j=0;j<step;j++){ const v = d[x*step+j]||0; if(v<mn) mn=v; if(v>mx) mx=v; }
+      const y1 = (1-mx)/2*H, y2 = (1-mn)/2*H;
+      g.fillRect(x, y1, 1, Math.max(1, y2-y1));
+    }
+  }
+  function drawSpec(audio){
+    const c = $$('#spec'), g = c.getContext('2d');
+    c.width = c.clientWidth * devicePixelRatio; c.height = 220 * devicePixelRatio;
+    const data = audio.getChannelData(0);
+    const sr = audio.sampleRate, limit = Math.min(data.length, sr * 3);
+    const sub = data.subarray(0, limit);
+    const { out, frames, bins } = stft(sub);
+    let mx = 1e-9, mn = Infinity;
+    for(let i=0;i<out.length;i++){ const v = Math.log10(out[i] + 1e-6); out[i] = v; if(v>mx) mx=v; if(v<mn) mn=v; }
+    const img = g.createImageData(frames, bins);
+    for(let f=0; f<frames; f++) for(let b=0; b<bins; b++){
+      const t = (out[f*bins+b] - mn) / (mx - mn + 1e-9);
+      const [r,gg,bb] = cmap(t);
+      const p = ((bins-1-b)*frames + f)*4;
+      img.data[p]=r; img.data[p+1]=gg; img.data[p+2]=bb; img.data[p+3]=255;
+    }
+    const tmp = document.createElement('canvas'); tmp.width = frames; tmp.height = bins;
+    tmp.getContext('2d').putImageData(img, 0, 0);
+    g.imageSmoothingEnabled = true;
+    g.drawImage(tmp, 0, 0, c.width, c.height);
+  }
+
+  async function decode(buf){
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    try { return await ctx.decodeAudioData(buf.slice(0)); }
+    finally { ctx.close(); }
+  }
+  async function showSource(audio, name){
+    S.decoded = audio;
+    const dur = audio.duration.toFixed(2).replace('.',',');
+    $$('#src-info').innerHTML = `<div class="notice ok"><b>${name}</b> · ${dur} detik · ${audio.sampleRate} Hz · ${audio.numberOfChannels} kanal</div>`;
+    drawWave(audio); drawSpec(audio);
+    setStage('read','done'); setStage('prep','done');
+    $$('#runBtn').disabled = false;
+    setStep(2);
+  }
+
+  async function loadFile(file){
+    if(file.size > 5*1024*1024){ notice($$('#src-info'), 'err', 'File lebih dari 5 MB.'); return; }
+    S.file = file; S.url = '';
+    try{
+      const audio = await decode(await file.arrayBuffer());
+      await showSource(audio, file.name);
+    }catch(e){
+      notice($$('#src-info'), 'err', 'Browser tidak bisa membaca file ini. Gunakan format WAV.');
+    }
+  }
+
+  const drop = $$('#drop'), fileIn = $$('#file');
+  drop.addEventListener('click', () => fileIn.click());
+  drop.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fileIn.click(); } });
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if(f) loadFile(f); });
+  fileIn.addEventListener('change', () => { if(fileIn.files[0]) loadFile(fileIn.files[0]); });
+
+  $$('#urlBtn').addEventListener('click', async () => {
+    const u = $$('#url').value.trim();
+    if(!/^https?:\/\//.test(u)){ notice($$('#src-info'), 'err', 'Tautan harus diawali http:// atau https://'); return; }
+    S.url = u; S.file = null;
+    try{
+      const r = await fetch(u);
+      if(!r.ok) throw new Error('status ' + r.status);
+      const audio = await decode(await r.arrayBuffer());
+      await showSource(audio, u.split('/').pop() || 'tautan');
+    }catch(e){
+      notice($$('#src-info'), 'warn', 'Pratinjau tidak bisa diambil dari browser (kemungkinan CORS). Jika backend terhubung, server akan mengambil file ini saat dijalankan.');
+      $$('#runBtn').disabled = !apiOn;
+      if(apiOn) setStep(2);
+    }
+  });
+
+  /* ---- pilih model ---- */
+  document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => {
+    S.mode = b.dataset.mode;
+    document.querySelectorAll('.mode').forEach(x => x.setAttribute('aria-pressed', x===b ? 'true':'false'));
+    $$('#train-box').hidden = true;
+    refreshModelInfo();
+    setStep(2);
+  }));
+
+  async function loadModels(){
+    if(!apiOn){ refreshModelInfo(); return; }
+    try{
+      const r = await fetch(API + '/api/models');
+      const j = await r.json();
+      const sel = $$('#runSel');
+      sel.innerHTML = j.models.map(m => `<option value="${m.id}" ${m.available===false?'disabled':''}>${m.label}${m.readonly?' · hanya baca':''}</option>`).join('');
+      S.models = j.models;
+    }catch(e){ S.models = null; }
+    refreshModelInfo();
+  }
+  function refreshModelInfo(){
+    const info = $$('#model-info');
+    if(!apiOn){
+      notice(info, 'warn', 'Backend belum terhubung. Prediksi tidak bisa dijalankan. Aplikasi tidak menampilkan hasil palsu.');
+      return;
+    }
+    if(S.mode === 'pre'){
+      notice(info, 'info', 'Model terlatih dipakai langsung. File bobotnya hanya dibaca dan tidak akan berubah.');
+    }else{
+      notice(info, 'warn', 'Training ulang butuh waktu lama. Hasilnya disimpan sebagai model baru. Model terlatih dan model lama tetap ada.');
+      $$('#train-box').hidden = false;
+    }
+  }
+
+  /* ---- jalankan ---- */
+  async function predictFile(){
+    const form = new FormData();
+    form.append('model_id', $$('#runSel').value || 'pretrained');
+    if(S.file){
+      form.append('file', S.file, S.file.name);
+      return fetch(API + '/api/predict', { method:'POST', body: form });
+    }
+    form.append('url', S.url);
+    return fetch(API + '/api/fetch-predict', { method:'POST', body: form });
+  }
+
+  function renderResult(j){
+    S.result = j;
+    $$('#result-card').style.display = '';
+    $$('#top-box').innerHTML = `<div><div class="small muted">Emosi terprediksi</div><div class="big">${j.top.toUpperCase()}</div></div>
+      <div><div class="small muted">Keyakinan</div><div class="big">${(j.top_prob*100).toFixed(1).replace('.',',')}%</div></div>
+      <span class="chip">Model: ${j.model}</span>`;
+    const names = { neutral:'Neutral', calm:'Calm', happy:'Happy', sad:'Sad', angry:'Angry', fearful:'Fearful', disgust:'Disgust', surprised:'Surprised' };
+    $$('#probs').innerHTML = j.labels.map((l,i) => {
+      const p = j.probs[i], top = l === j.top;
+      return `<div class="row ${top?'top':''}"><div>${names[l]||l}</div><div class="track"><div class="fill" style="width:${(p*100).toFixed(1)}%"></div></div><div class="val">${(p*100).toFixed(1).replace('.',',')}%</div></div>`;
+    }).join('');
+    $$('#imgs').innerHTML = j.channels.map(c => `<figure><img alt="${c.name}" src="data:image/jpeg;base64,${c.jpg_base64}"><figcaption>${c.name}</figcaption></figure>`).join('');
+    setStep(4);
+    $$('#result-card').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  async function animateStages(doneFlag){
+    const keys = ['read','prep','spec','dip','fuse','infer'];
+    for(let i=0;i<keys.length;i++){
+      if(doneFlag.done && keys[i] !== 'infer') { setStage(keys[i],'done'); continue; }
+      setStage(keys[i],'active');
+      setBar('#run-bar', ((i+1)/keys.length)*100);
+      await new Promise(r => setTimeout(r, 380));
+      if(doneFlag.done || keys[i] !== 'infer'){ setStage(keys[i],'done'); }
+    }
+  }
+
+  async function runPredict(){
+    if(!apiOn){
+      resetStages(); setStage('read','done'); setStage('prep','done');
+      ['spec','dip','fuse','infer'].forEach(k => setStage(k,'skip'));
+      notice($$('#run-msg'), 'warn', 'Backend belum terhubung, jadi tahap 3–6 tidak dijalankan. Hasil prediksi tidak ditampilkan.');
+      return;
+    }
+    resetStages(); setBar('#run-bar', 0); setStep(3);
+    $$('#run-msg').innerHTML = '';
+    const flag = { done:false };
+    const anim = animateStages(flag);
+    try{
+      const r = await predictFile();
+      flag.done = true;
+      await anim;
+      if(!r.ok){
+        const t = await r.json().catch(() => ({}));
+        setStage('infer','err');
+        notice($$('#run-msg'), 'err', (t.detail || 'Server mengembalikan error ' + r.status) + '');
+        return;
+      }
+      const j = await r.json();
+      setBar('#run-bar', 100);
+      notice($$('#run-msg'), 'ok', 'Selesai. Hasil ada di bagian 4.');
+      renderResult(j);
+    }catch(e){
+      flag.done = true;
+      await anim;
+      setStage('infer','err');
+      notice($$('#run-msg'), 'err', 'Tidak bisa terhubung ke backend.');
+    }
+  }
+
+  async function runTrain(){
+    const info = $$('#train-txt');
+    const r = await fetch(API + '/api/train', { method:'POST', body: new FormData() });
+    if(!r.ok){
+      const t = await r.json().catch(() => ({}));
+      notice($$('#run-msg'), 'err', t.detail || 'Training tidak bisa dimulai.');
+      return;
+    }
+    const { run_id } = await r.json();
+    S.runId = run_id;
+    resetStages(); setStage('read','done'); setStage('prep','done');
+    notice($$('#run-msg'), 'info', `Training dimulai (${run_id}). Model lama tidak diubah.`);
+    const poll = async () => {
+      const s = await (await fetch(`${API}/api/train/${run_id}`)).json();
+      if(s.state === 'running'){
+        const pct = s.total_epochs ? (s.epoch / s.total_epochs) * 100 : 5;
+        setBar('#train-bar', pct);
+        info.textContent = `${s.stage === 'preprocessing' ? 'Menyiapkan data' : (s.stage==='stage1'?'Tahap 1':'Tahap 2')} · epoch ${s.epoch||0}/${s.total_epochs||'-'} · val acc ${s.val_accuracy ? (s.val_accuracy*100).toFixed(1).replace('.',',')+'%' : '-'}`;
+        setTimeout(poll, 2000);
+      }else if(s.state === 'done'){
+        setBar('#train-bar', 100);
+        info.textContent = `Selesai. Akurasi uji ${(s.test_accuracy*100).toFixed(2).replace('.',',')}%.`;
+        notice($$('#run-msg'), 'ok', 'Model baru tersimpan sebagai run terpisah. Model terlatih tidak berubah.');
+        await loadModels();
+        $$('#runSel').value = run_id;
+        if(S.file || S.url) runPredict();
+      }else if(s.state === 'error'){
+        info.textContent = '';
+        notice($$('#run-msg'), 'err', 'Training gagal: ' + (s.message || 'lihat log di server'));
+      }else{
+        setTimeout(poll, 2000);
+      }
+    };
+    poll();
+  }
+
+  $$('#runBtn').addEventListener('click', () => {
+    if(S.mode === 'train'){
+      if(!apiOn){ notice($$('#run-msg'), 'warn', 'Backend belum terhubung.'); return; }
+      runTrain();
+    }else{
+      runPredict();
+    }
+  });
+  $$('#dlBtn').addEventListener('click', () => {
+    if(!S.result) return;
+    const blob = new Blob([JSON.stringify({ model: S.result.model, top: S.result.top, probs: S.result.labels.map((l,i)=>({ emosi:l, probabilitas:S.result.probs[i] })) }, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hasil_prediksi.json'; a.click();
+  });
+
+  setStep(1);
+  loadModels();
+})();
+
+
+/* ===== contoh dari hasil eksperimen tersimpan (bukan prediksi file pengguna) ===== */
+(function(){
+  const sel = document.getElementById('demoSel');
+  const btn = document.getElementById('demoBtn');
+  if(!sel || !btn) return;
+  const CLS = ['neutral','calm','happy','sad','angry','fearful','disgust','surprised'];
+  const NM = ['Neutral','Calm','Happy','Sad','Angry','Fearful','Disgust','Surprised'];
+  sel.innerHTML = NM.map((n,i)=>`<option value="${i}">Klip berlabel ${n}</option>`).join('');
+  btn.addEventListener('click', () => {
+    const i = +sel.value;
+    const row = DATA.conditions.B4.cm[i];
+    const tot = row.reduce((a,b)=>a+b,0);
+    const probs = row.map(v => v/tot);
+    const top = probs.indexOf(Math.max(...probs));
+    const card = document.getElementById('result-card');
+    card.style.display = '';
+    document.getElementById('top-box').innerHTML = `
+      <div><div class="small muted">Label benar (contoh)</div><div class="big">${NM[i].toUpperCase()}</div></div>
+      <div><div class="small muted">Paling sering diprediksi B4</div><div class="big">${NM[top].toUpperCase()}</div></div>
+      <span class="chip">Sumber: hasil eksperimen B4, ${tot} klip uji</span>`;
+    document.getElementById('probs').innerHTML = CLS.map((c,j)=>{
+      const p = probs[j], isTop = j===top;
+      return `<div class="row ${isTop?'top':''}"><div>${NM[j]}</div><div class="track"><div class="fill" style="width:${(p*100).toFixed(1)}%"></div></div><div class="val">${(p*100).toFixed(0)}%</div></div>`;
+    }).join('');
+    document.getElementById('imgs').innerHTML = '';
+    document.getElementById('run-msg').innerHTML = '<div class="notice warn"><b>Ini contoh dari hasil eksperimen tersimpan.</b> Angkanya distribusi prediksi model B4 untuk klip uji berlabel ' + NM[i] + ', bukan hasil dari file yang kamu unggah.</div>';
+    ['read','prep','spec','dip','fuse','infer'].forEach(k=>{ const li=document.querySelector(`#stages li[data-k="${k}"]`); if(li){ li.classList.remove('active','err','skip'); li.classList.add('done'); } });
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
+
 </script>
 </body>
 </html>
