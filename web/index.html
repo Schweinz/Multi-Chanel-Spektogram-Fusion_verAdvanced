@@ -324,6 +324,13 @@
         </ol>
         <div class="bigbar"><div id="run-bar"></div></div>
         <button class="pill-btn" id="runBtn" disabled>Jalankan</button>
+        <div style="margin-top:10px">
+          <label class="small muted" for="demoSel">Atau lihat contoh dari hasil eksperimen tersimpan:</label>
+          <div class="row" style="display:flex;gap:8px;margin-top:4px">
+            <select id="demoSel" style="flex:1"></select>
+            <button class="pill-btn alt" id="demoBtn">Lihat contoh</button>
+          </div>
+        </div>
         <div id="run-msg"></div>
       </div>
 
@@ -1023,6 +1030,38 @@ show(location.hash.slice(1) || 'beranda');
 
   setStep(1);
   loadModels();
+})();
+
+
+/* ===== contoh dari hasil eksperimen tersimpan (bukan prediksi file pengguna) ===== */
+(function(){
+  const sel = document.getElementById('demoSel');
+  const btn = document.getElementById('demoBtn');
+  if(!sel || !btn) return;
+  const CLS = ['neutral','calm','happy','sad','angry','fearful','disgust','surprised'];
+  const NM = ['Neutral','Calm','Happy','Sad','Angry','Fearful','Disgust','Surprised'];
+  sel.innerHTML = NM.map((n,i)=>`<option value="${i}">Klip berlabel ${n}</option>`).join('');
+  btn.addEventListener('click', () => {
+    const i = +sel.value;
+    const row = DATA.conditions.B4.cm[i];
+    const tot = row.reduce((a,b)=>a+b,0);
+    const probs = row.map(v => v/tot);
+    const top = probs.indexOf(Math.max(...probs));
+    const card = document.getElementById('result-card');
+    card.style.display = '';
+    document.getElementById('top-box').innerHTML = `
+      <div><div class="small muted">Label benar (contoh)</div><div class="big">${NM[i].toUpperCase()}</div></div>
+      <div><div class="small muted">Paling sering diprediksi B4</div><div class="big">${NM[top].toUpperCase()}</div></div>
+      <span class="chip">Sumber: hasil eksperimen B4, ${tot} klip uji</span>`;
+    document.getElementById('probs').innerHTML = CLS.map((c,j)=>{
+      const p = probs[j], isTop = j===top;
+      return `<div class="row ${isTop?'top':''}"><div>${NM[j]}</div><div class="track"><div class="fill" style="width:${(p*100).toFixed(1)}%"></div></div><div class="val">${(p*100).toFixed(0)}%</div></div>`;
+    }).join('');
+    document.getElementById('imgs').innerHTML = '';
+    document.getElementById('run-msg').innerHTML = '<div class="notice warn"><b>Ini contoh dari hasil eksperimen tersimpan.</b> Angkanya distribusi prediksi model B4 untuk klip uji berlabel ' + NM[i] + ', bukan hasil dari file yang kamu unggah.</div>';
+    ['read','prep','spec','dip','fuse','infer'].forEach(k=>{ const li=document.querySelector(`#stages li[data-k="${k}"]`); if(li){ li.classList.remove('active','err','skip'); li.classList.add('done'); } });
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+  });
 })();
 
 </script>
