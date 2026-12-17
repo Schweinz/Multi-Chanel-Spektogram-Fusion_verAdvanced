@@ -22,7 +22,7 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
        padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px));
-       background-image: radial-gradient(1200px 600px at 10% -10%, rgba(109,94,252,.18), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(45,188,240,.16), transparent 55%);
+       background-image: radial-gradient(1200px 600px at 10% -10%, rgba(81,156,237,.18), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(81,156,237,.16), transparent 55%);
        background-attachment: fixed;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 56px}
   /* top bar */
@@ -325,6 +325,75 @@
   .person .muted{ color:var(--mute) !important; }
   .card ul,.card ol{ color:#bcd6e6; }
 
+
+  /* ===== v4: selaras dengan DESIGN.md dashboard buoy 51101 ===== */
+  @font-face { font-family:"Sofia Sans"; font-weight:1 1000; font-display:swap; src:url("assets/fonts/sofia-sans-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family:"Sofia Sans Extra Condensed"; font-weight:1 1000; font-display:swap; src:url("assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2") format("woff2"); }
+  :root{
+    --malam:#061a2b; --panel:#123049; --garis:#28475f; --redup:#6f90a8;
+    --tinta:#f2f7fb; --tinta-2:#b9cfdf;
+    --gelombang:#519ced; --angin:#e0733a; --periode:#2fa58f; --buoy:#ffc21a;
+    --sans:"Sofia Sans", system-ui, sans-serif; --sempit:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  }
+  html,body{ background:var(--malam) !important; color:var(--tinta) !important; font-family:var(--sans) !important; }
+  body::before{ display:none !important; }
+  .topbar{ background:var(--malam) !important; border-bottom:1px solid var(--garis) !important; box-shadow:none !important; }
+  .brand{ font-family:var(--sempit); font-weight:800; font-size:1.4rem; color:#fff !important; text-shadow:none !important; }
+  .tab{ color:var(--tinta-2) !important; border-radius:0 !important; background:none !important; box-shadow:none !important; border-bottom:3px solid transparent !important; }
+  .tab[aria-selected="true"]{ color:#fff !important; border-bottom-color:#fff !important; background:none !important; box-shadow:none !important; }
+  .tab:hover{ background:none !important; color:#fff !important; }
+  .hero, .card{ background:transparent !important; border:0 !important; border-top:1px solid var(--garis) !important; border-radius:0 !important; box-shadow:none !important; padding-left:0 !important; padding-right:0 !important; }
+  .card::before,.hero::after{ display:none !important; }
+  .hero h1, .card h2, .sec-title, h1, h2, h3{ font-family:var(--sempit) !important; font-weight:800 !important; color:var(--tinta) !important; text-shadow:none !important; }
+  .hero h1{ font-size:clamp(2.5rem,5vw,4.5rem) !important; line-height:.95 !important; }
+  .sec-title::before{ display:none !important; }
+  .kpi{ background:transparent !important; border:0 !important; border-top:1px solid var(--garis) !important; border-radius:0 !important; box-shadow:none !important; }
+  .kpi::before{ display:none !important; }
+  .kpi .v{ font-family:var(--sempit); color:#fff !important; -webkit-text-fill-color:#fff !important; font-weight:800; }
+  .btn,.pill-btn{ background:#fff !important; color:var(--malam) !important; border-radius:5px !important; box-shadow:none !important; font-weight:600 !important; }
+  .btn.ghost{ background:transparent !important; color:#fff !important; border:1.5px solid var(--redup) !important; }
+  .btn.ghost:hover{ border-color:#fff !important; }
+  .pill-btn.alt{ background:transparent !important; color:#fff !important; border:1.5px solid var(--redup) !important; }
+  .stepper .st, .stages li, .steps li, .mode, .emo, .seg, .drop, .gallery figure, .imgs figure, .node{ border-radius:5px !important; }
+  .stepper .st.on, .stages li.active, .mode[aria-pressed="true"], .seg button[aria-pressed="true"], .emo[aria-pressed="true"]{ background:#fff !important; color:var(--malam) !important; border-color:#fff !important; }
+  .stepper .st.on .n, .seg button[aria-pressed="true"], .emo[aria-pressed="true"], .mode[aria-pressed="true"] b, .mode[aria-pressed="true"] span{ color:var(--malam) !important; }
+  .stepper .st.on .n{ background:var(--malam) !important; color:#fff !important; }
+  .fill{ background:var(--gelombang) !important; }
+  .fill.hit{ background:var(--periode) !important; }
+  .fill.miss{ background:var(--angin) !important; }
+  .topcard .big, .out .big{ color:var(--buoy) !important; -webkit-text-fill-color:var(--buoy) !important; }
+  .chip{ background:transparent !important; border:1px solid var(--redup) !important; color:var(--tinta-2) !important; border-radius:5px !important; }
+  .chip.g{ color:var(--periode) !important; border-color:var(--periode) !important; }
+  .chip.o{ color:var(--angin) !important; border-color:var(--angin) !important; }
+  .bigbar > div{ background:var(--gelombang) !important; }
+  .stages li.done .dot{ background:var(--periode) !important; }
+  .stages li.done{ background:transparent !important; border-color:var(--garis) !important; }
+  .stages li.err{ background:transparent !important; border-color:var(--angin) !important; }
+  .avatar{ background:var(--panel) !important; color:#fff !important; border-radius:50% !important; }
+  .use .ic{ background:var(--angin) !important; border-radius:5px !important; }
+  .notice{ border-radius:5px !important; }
+  .notice.info{ background:rgba(81,156,237,.1) !important; }
+  .ramp{ background:linear-gradient(90deg,var(--malam),var(--gelombang),var(--periode),var(--buoy)) !important; }
+  footer{ color:var(--redup) !important; }
+  button, select, input{ font-family:var(--sans) !important; }
+
+
+  /* ===== v5: visual laut, peta aliran, animasi ===== */
+  .hero{ position:relative; overflow:hidden; }
+  #laut{ position:absolute; right:0; top:0; width:50%; height:100%; pointer-events:none; -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%); mask-image:linear-gradient(to right,transparent 0,#000 30%); }
+  .hero p{ max-width:min(46ch,100%); }
+  .hero h1{ max-width:min(13.5em,100%); }
+  .hero > *:not(#laut):not(#henti){ position:relative; z-index:1; }
+  #henti{ position:absolute; right:16px; bottom:14px; z-index:2; min-height:2.25rem; padding:.3rem .8rem; font-size:.9375rem; color:var(--tinta-2) !important; background:var(--malam) !important; border:1.5px solid var(--redup) !important; border-radius:5px; cursor:pointer; }
+  #henti:hover{ color:#fff !important; border-color:#fff !important; }
+  @media (max-width:720px){ #laut{ width:100%; opacity:.35; } }
+  #aliran{ display:block; width:100%; height:300px; }
+  .legenda{ display:flex; flex-wrap:wrap; gap:14px; font-size:.9375rem; color:var(--tinta-2); margin-bottom:8px; }
+  .legenda span{ display:inline-flex; align-items:center; gap:6px; }
+  .legenda i{ width:14px; height:4px; border-radius:2px; display:inline-block; }
+  .probs .row.top .fill{ background:var(--buoy) !important; }
+  @keyframes pop{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
@@ -339,6 +408,7 @@
   <!-- BERANDA -->
   <section id="beranda" data-view>
     <div class="hero">
+      <canvas id="laut" aria-hidden="true"></canvas>
       <span class="eyebrow">Paper 2 · RAVDESS · 8 emosi</span>
       <h1>Mengenali emosi dari suara lewat empat spektrogram yang digabung menjadi satu citra</h1>
       <p>Aplikasi ini menjelaskan bagaimana sistem bekerja, memperlihatkan hasil eksperimen secara interaktif, dan menjelaskan kapan hasilnya bisa dipakai.</p>
@@ -346,6 +416,7 @@
         <button class="btn" data-go="input">Coba simulasi</button>
         <button class="btn ghost" data-go="jelajahi">Jelajahi hasil</button>
       </div>
+      <button id="henti" type="button" aria-pressed="false">Hentikan gerakan</button>
     </div>
     <div class="grid g4" style="margin-top:16px">
       <div class="card kpi"><div class="v" data-count="82.41" data-dec="2">0</div><div class="l">% akurasi B4 pada 216 klip uji</div></div>
@@ -440,6 +511,12 @@
         <div style="margin-top:14px"><button class="pill-btn alt" id="dlBtn">Unduh hasil (JSON)</button></div>
       </div>
     </div>
+
+    <div class="sec-title">Alur empat kanal menuju satu citra</div>
+    <p class="muted small" style="margin-top:0">Tebal garis = relevansi kanal untuk emosi yang dipilih pada model B4, dari hasil eksperimen (bukan prediksi untuk file Anda). Titik bergerak lebih cepat saat proses berjalan.</p>
+    <div class="seg" id="aliran-emo" role="group" aria-label="Pilih emosi" style="margin-bottom:12px"></div>
+    <div class="legenda" aria-hidden="true"><span><i style="background:#519ced"></i>Mel</span><span><i style="background:#2fa58f"></i>MFCC</span><span><i style="background:#fff"></i>CQT</span><span><i style="background:#e0733a"></i>Chroma</span></div>
+    <canvas id="aliran" role="img" aria-label="Diagram alur empat kanal spektrogram menuju satu tensor 224 kali 224 kali 4"></canvas>
 
     <div class="sec-title">Preview spektrogram dari file Anda</div>
     <div class="card">
@@ -636,6 +713,7 @@ function show(id){
   history.replaceState(null,'','#'+id);
   window.scrollTo({top:0, behavior:'instant'});
   if(id==='beranda') runCounters();
+  animasi(document.getElementById(id));
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
@@ -760,8 +838,8 @@ function renderCM(){
     row.forEach((v,j) => {
       const t = v/max, diag = i===j;
       const bg = diag
-        ? `linear-gradient(135deg,rgba(34,211,160,${0.25+0.75*t}),rgba(45,188,240,${0.25+0.75*t}))`
-        : `rgba(109,94,252,${0.05+0.8*t})`;
+        ? `linear-gradient(135deg,rgba(47,165,143,${0.25+0.75*t}),rgba(81,156,237,${0.25+0.75*t}))`
+        : `rgba(81,156,237,${0.05+0.8*t})`;
       const color = t>0.55 ? '#fff' : 'var(--fg)';
       html += `<div style="background:${bg};color:${color}" data-tip="${CLID[i]} → ${CLID[j]}: ${v} klip${diag?' (benar)':''}">${v}</div>`;
     });
@@ -798,7 +876,7 @@ function renderChan(){
     html += `<div class="h" style="text-align:right;padding-right:8px">${CLID[i]}</div>`;
     ['mel','mfcc','cqt','chroma'].forEach(m => {
       const v = ch[k][m], t = v;
-      const bg = `rgba(109,94,252,${0.06+0.85*t})`;
+      const bg = `rgba(81,156,237,${0.06+0.85*t})`;
       html += `<div style="background:${bg};color:${t>0.55?'#fff':'var(--fg)'}" data-tip="${CLID[i]} · ${cols[['mel','mfcc','cqt','chroma'].indexOf(m)]}: ${v.toFixed(2).replace('.',',')}">${v.toFixed(2).replace('.',',')}</div>`;
     });
   });
@@ -811,6 +889,130 @@ function renderChan(){
     x.addEventListener('mouseleave', hideTip);
   });
 }
+
+/* ===== v4: laut pseudo-3D, peta aliran, animasi grafik ===== */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gerak = !REDUCE;
+const pemutar = [];                         /* tiap visual mendaftarkan cara menghidupkannya lagi */
+const KAN = ['mel','mfcc','cqt','chroma'];
+const NAMA_KAN = {mel:'Mel', mfcc:'MFCC', cqt:'CQT', chroma:'Chroma'};
+const WARNA_KAN = {mel:'81,156,237', mfcc:'47,165,143', cqt:'242,247,251', chroma:'224,115,58'};
+let emoAliran = 'neutral';
+
+function kanvasUkuran(cv, gambar){
+  new ResizeObserver(() => {
+    const dpr = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+    if(!w || !h) return;
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+    gambar(w, h, dpr);
+  }).observe(cv);
+}
+
+function laut(){
+  const cv = document.getElementById('laut'); if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const f1 = DATA.classes.map(k => DATA.conditions.B4.perClass[k].f1);
+  const ROWS = 34;
+  let W=0, H=0, dpr=1, t=0, raf=0;
+  function gambar(){
+    if(!W) return;
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    const cakrawala = H*.14;
+    for(let r=0; r<=ROWS; r++){                       /* jauh dulu, lalu dekat; baris dekat menutupi yang jauh */
+      const d = r/ROWS, y = cakrawala + d*d*(H-cakrawala);
+      const bobot = f1[r % f1.length];                /* F1 per emosi: makin tinggi, makin besar gelombangnya */
+      const amp = (8 + 50*d) * (0.3 + 0.7*bobot), ph = r*.42;
+      ctx.beginPath();
+      for(let x=0; x<=W+4; x+=4){
+        const yy = y - amp*(Math.sin(x*.011 + t*.9 + ph)*.7 + Math.sin(x*.027 - t*1.4 + ph*1.7)*.3);
+        x ? ctx.lineTo(x,yy) : ctx.moveTo(x,yy);
+      }
+      ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath();
+      ctx.fillStyle = '#061a2b'; ctx.fill();
+      ctx.strokeStyle = d > .6 ? `rgba(242,247,251,${.45+.5*d})` : `rgba(81,156,237,${.3+.7*d})`;
+      ctx.lineWidth = .6 + 1.5*d; ctx.stroke();
+    }
+  }
+  function loop(){ raf = 0; t += .02; gambar(); if(gerak) raf = requestAnimationFrame(loop); }
+  kanvasUkuran(cv, (w,h,d) => { W=w; H=h; dpr=d; gambar(); });
+  pemutar.push(() => { if(gerak && !raf) raf = requestAnimationFrame(loop); });
+  gambar();
+}
+
+function aliran(){
+  const cv = document.getElementById('aliran'); if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const box = document.getElementById('aliran-emo');
+  box.innerHTML = DATA.classes.map((k,i) => `<button type="button" data-e="${k}" aria-pressed="${k===emoAliran}">${DATA.classLabels[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    emoAliran = b.dataset.e;
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x===b)));
+    gambar();
+  }));
+  const sibuk = () => !!document.querySelector('#stages li.active');   /* saat proses berjalan, titik lebih cepat */
+  const bezier = (a,b,c,d,p) => { const q=1-p; return q*q*q*a + 3*q*q*p*b + 3*q*p*p*c + p*p*p*d; };
+  let W=0, H=0, dpr=1, t=0, raf=0;
+  function gambar(){
+    if(!W) return;
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    const ch = DATA.channel[emoAliran];
+    const xs = W*.2, xk = W*.68, ym = H/2, cx = W*.44;
+    const boxW = W*.22, boxH = H*.5;
+    KAN.forEach((k,i) => {
+      const v = ch[k], y0 = H*(.14 + i*.24), c = WARNA_KAN[k];
+      ctx.beginPath(); ctx.moveTo(xs,y0);
+      ctx.bezierCurveTo(cx,y0, cx,ym, xk,ym);
+      ctx.strokeStyle = `rgba(${c},.22)`; ctx.lineWidth = 1.5 + 14*v; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.font = '600 15px "Sofia Sans", system-ui, sans-serif'; ctx.fillStyle = '#f2f7fb';
+      ctx.textAlign = 'left'; ctx.fillText(NAMA_KAN[k], 8, y0 + 5);
+      ctx.fillStyle = '#b9cfdf'; ctx.textAlign = 'right';
+      ctx.fillText(v.toFixed(2).replace('.',','), xs - 12, y0 + 5);
+      const n = 12, sp = (sibuk() ? .007 : .0022) * (.6 + v);
+      for(let j=0; j<n; j++){
+        const p = ((j/n) + t*sp) % 1;
+        const px = bezier(xs,cx,cx,xk,p), py = bezier(y0,y0,ym,ym,p);
+        ctx.beginPath(); ctx.arc(px, py, 2.4, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(${c},${.35+.6*v})`; ctx.fill();
+      }
+    });
+    ctx.fillStyle = '#123049'; ctx.strokeStyle = '#28475f'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(xk, ym-boxH/2, boxW, boxH, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f2f7fb'; ctx.textAlign = 'center';
+    ctx.font = '800 24px "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif';
+    ctx.fillText('224 × 224 × 4', xk + boxW/2, ym - 4);
+    ctx.font = '400 14px "Sofia Sans", system-ui, sans-serif'; ctx.fillStyle = '#b9cfdf';
+    ctx.fillText('ResNet50V2 · SE · BiGRU', xk + boxW/2, ym + 18);
+  }
+  function loop(){ raf = 0; t += 1; gambar(); if(gerak) raf = requestAnimationFrame(loop); }
+  kanvasUkuran(cv, (w,h,d) => { W=w; H=h; dpr=d; gambar(); });
+  pemutar.push(() => { if(gerak && !raf) raf = requestAnimationFrame(loop); });
+  gambar();
+}
+
+/* Grafik tumbuh dari nol saat bagiannya dibuka atau hasilnya muncul */
+function animasi(root){
+  if(!root || REDUCE) return;
+  root.querySelectorAll('.fill, .bigbar > div').forEach(el => {
+    const w = el.style.width; if(!w) return;
+    el.style.transition = 'none'; el.style.width = '0%'; void el.offsetWidth;
+    el.style.transition = ''; requestAnimationFrame(() => { el.style.width = w; });
+  });
+  root.querySelectorAll('#cm > div, #chan > div').forEach((el,i) => {
+    el.style.animation = 'pop .5s ease both'; el.style.animationDelay = Math.min(i,80)*8 + 'ms';
+  });
+}
+
+const tomHenti = document.getElementById('henti');
+if(tomHenti){
+  if(!gerak) tomHenti.textContent = 'Mulai gerakan';
+  tomHenti.addEventListener('click', () => {
+    gerak = !gerak;
+    tomHenti.textContent = gerak ? 'Hentikan gerakan' : 'Mulai gerakan';
+    tomHenti.setAttribute('aria-pressed', String(!gerak));
+    if(gerak) pemutar.forEach(f => f());
+  });
+}
+laut(); aliran();
 renderBrowse();
 renderChan();
 show(location.hash.slice(1) || 'beranda');
@@ -1028,6 +1230,7 @@ show(location.hash.slice(1) || 'beranda');
     }).join('');
     $$('#imgs').innerHTML = j.channels.map(c => `<figure><img alt="${c.name}" src="data:image/jpeg;base64,${c.jpg_base64}"><figcaption>${c.name}</figcaption></figure>`).join('');
     setStep(4);
+    animasi($$('#result-card'));
     $$('#result-card').scrollIntoView({behavior:'smooth', block:'start'});
   }
 
