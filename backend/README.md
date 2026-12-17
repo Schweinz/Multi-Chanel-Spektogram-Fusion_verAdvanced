@@ -6,7 +6,7 @@ API untuk menjalankan model Paper 2 dari aplikasi web. Backend dipisah dari situ
 
 | Model | File | Keterangan |
 |---|---|---|
-| `pretrained` | `models/pretrained/ser_b4_pretrained.weights.h5` | Model yang sudah dilatih. Hanya dibaca. Tidak pernah ditulis oleh backend. |
+| `pretrained` | `models/pretrained/best_B4_opsiC.keras` | Model B4 yang sudah dilatih. Dunduh dari GitHub Release `Bobot` saat build Docker. Hanya dibaca. |
 | run baru | `models/runs/<run_id>/weights.weights.h5` | Hasil training ulang dari tombol di aplikasi. Setiap training membuat folder baru. |
 
 `train.py` punya pengaman yang menolak menulis ke folder model pretrained.
@@ -14,7 +14,7 @@ API untuk menjalankan model Paper 2 dari aplikasi web. Backend dipisah dari situ
 ## Menjalankan lokal
 
     pip install -r requirements.txt
-    # letakkan bobot terlatih di models/pretrained/ser_b4_pretrained.weights.h5
+    # unduh best_B4_opsiC.keras dari release Bobot ke models/pretrained/
     # (opsional, untuk training ulang) set folder dataset RAVDESS:
     export SER_DATASET_DIR=/path/ke/ravdess_wav
     uvicorn app:app --reload --port 7860
@@ -26,7 +26,7 @@ Lalu di `web/index.html` isi `window.SER_API = "http://localhost:7860"`.
 Gunakan Dockerfile di folder ini (misalnya di Hugging Face Spaces tipe Docker, Render, atau Railway). Set variabel:
 - `SER_ALLOWED_ORIGINS` = domain situs Vercel, misalnya `https://nama-project.vercel.app`
 - `SER_DATASET_DIR` jika training ulang ingin diaktifkan
-- File bobot pretrained harus disertakan di `models/pretrained/`
+- File model dunduh otomatis dari release `Bobot` saat build (argumen `MODEL_URL` bisa diubah)
 
 ## Endpoint
 
@@ -39,4 +39,4 @@ Gunakan Dockerfile di folder ini (misalnya di Hugging Face Spaces tipe Docker, R
 
 ## Catatan
 
-Bobot model belum ada di repo. Tanpa `ser_b4_pretrained.weights.h5`, `/api/predict` mengembalikan 503 dan aplikasi menampilkan pesan bahwa model belum tersedia. Aplikasi tidak menampilkan prediksi palsu.
+Bobot model belum ada di repo. Tanpa `best_B4_opsiC.keras`, `/api/predict` mengembalikan 503 dan aplikasi menampilkan pesan bahwa model belum tersedia. Aplikasi tidak menampilkan prediksi palsu.

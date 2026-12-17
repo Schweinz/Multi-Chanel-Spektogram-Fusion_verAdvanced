@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 
 import cv2
 import numpy as np
+import tensorflow as tf
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -73,8 +74,13 @@ def _load_model(model_id):
         path = os.path.join(_run_dir(model_id), 'weights.weights.h5')
     if not os.path.isfile(path):
         raise HTTPException(503, 'File bobot model belum tersedia di server')
-    model, _ = md.build_model(n_classes=len(md.EMOTIONS))
-    model.load_weights(path)
+    if path.endswith('.keras'):
+        # File lengkap dari training (arsitektur + bobot)
+        model = tf.keras.models.load_model(path, compile=False,
+                                           custom_objects={'CastToFloat32': md.CastToFloat32})
+    else:
+        model, _ = md.build_model(n_classes=len(md.EMOTIONS))
+        model.load_weights(path)
     _model_cache[model_id] = model
     return model
 

@@ -34,7 +34,7 @@ BASE_DIR = os.environ.get('SER_BASE_DIR', os.path.dirname(os.path.abspath(__file
 # File model terlatih yang dipakai untuk prediksi. Hanya dibaca, tidak pernah ditulis.
 PRETRAINED_WEIGHTS = os.environ.get(
     'SER_PRETRAINED_WEIGHTS',
-    os.path.join(BASE_DIR, 'models', 'pretrained', 'ser_b4_pretrained.weights.h5'))
+    os.path.join(BASE_DIR, 'models', 'pretrained', 'best_B4_opsiC.keras'))
 # Hasil training ulang disimpan di sini, satu folder per run. Tidak pernah menimpa file pretrained.
 RUNS_DIR = os.environ.get('SER_RUNS_DIR', os.path.join(BASE_DIR, 'models', 'runs'))
 
