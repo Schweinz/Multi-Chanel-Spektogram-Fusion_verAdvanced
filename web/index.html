@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper 2 · Fusi Spektrogram Multi-Kanal untuk SER</title>
+<style>
+  :root { --bg:#f6f7fb; --fg:#1b2333; --muted:#5b6478; --card:#ffffff; --accent:#2f5fd0; --line:#dfe3ee; --good:#1f9d63; --bad:#c2410c; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#0f1420; --fg:#e7ebf5; --muted:#9aa4ba; --card:#171e2e; --accent:#7aa2ff; --line:#2a3347; --good:#4ade80; --bad:#fb923c; }
+  }
+  :root[data-theme="dark"] { --bg:#0f1420; --fg:#e7ebf5; --muted:#9aa4ba; --card:#171e2e; --accent:#7aa2ff; --line:#2a3347; --good:#4ade80; --bad:#fb923c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:max(16px, env(safe-area-inset-left,0px)); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 0 48px; }
+  header h1 { font-size: 1.6rem; margin: 0 0 6px; text-wrap: balance; }
+  header p { margin: 0; color: var(--muted); }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+  nav button { border:1px solid var(--line); background:var(--card); color:var(--fg); padding:8px 14px; border-radius:999px; cursor:pointer; font:inherit; }
+  nav button[aria-selected="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  section[hidden] { display:none !important; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
+  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi .v { font-size:1.6rem; font-weight:700; color:var(--accent); }
+  .kpi .l { color:var(--muted); font-size:.85rem; }
+  .bar-row { display:grid; grid-template-columns: minmax(120px, 260px) 1fr 70px; gap:10px; align-items:center; margin:8px 0; }
+  .bar-row .name { font-size:.92rem; min-width:0; }
+  .track { background:var(--line); border-radius:6px; height:14px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:6px; transition: width .4s; }
+  .fill.hl { background: var(--good); }
+  .val { text-align:right; font-variant-numeric: tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .table-scroll { overflow-x:auto; }
+  .note { color:var(--muted); font-size:.88rem; }
+  .steps { counter-reset: s; list-style:none; padding:0; margin:0; }
+  .steps li { counter-increment: s; position:relative; padding:10px 12px 10px 48px; border-left:2px solid var(--line); margin-left:14px; }
+  .steps li::before { content: counter(s); position:absolute; left:-15px; top:8px; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; background:var(--line); font-size:.8rem; color:var(--muted); margin-right:4px; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:32px; }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Fusi Spektrogram Multi-Kanal dengan Peningkatan Citra, Atensi Squeeze-and-Excitation, dan GRU Dua Arah untuk Pengenalan Emosi dari Ucapan</h1>
+    <p>Hasil eksperimen Paper 2 · RAVDESS · 8 emosi · 216 klip uji</p>
+  </header>
+
+  <nav role="tablist" aria-label="Bagian">
+    <button role="tab" data-tab="ringkasan" aria-selected="true">Ringkasan</button>
+    <button role="tab" data-tab="ablasi" aria-selected="false">Ablasi</button>
+    <button role="tab" data-tab="kelas" aria-selected="false">Per Emosi</button>
+    <button role="tab" data-tab="kanal" aria-selected="false">Relevansi Kanal</button>
+    <button role="tab" data-tab="metode" aria-selected="false">Metode</button>
+    <button role="tab" data-tab="batas" aria-selected="false">Keterbatasan</button>
+  </nav>
+
+  <section id="ringkasan">
+    <div class="kpis">
+      <div class="card kpi"><div class="v">82,41%</div><div class="l">Akurasi B4 (178 dari 216 klip)</div></div>
+      <div class="card kpi"><div class="v">82,27%</div><div class="l">Macro-F1 B4</div></div>
+      <div class="card kpi"><div class="v">+20,84</div><div class="l">Poin dari B3 ke B4 (efek peningkatan citra + augmentasi)</div></div>
+      <div class="card kpi"><div class="v">12,5%</div><div class="l">Tebakan acak (8 kelas)</div></div>
+    </div>
+    <div class="card">
+      <p>Model B4 menggabungkan empat representasi spektrogram (Mel, MFCC, CQT, Chroma) yang masing-masing ditingkatkan dengan CLAHE dan unsharp masking. Keempat kanal dibaca oleh ResNet50V2 dengan blok Squeeze-and-Excitation, lalu urutan spasialnya dibaca oleh BiGRU dua arah.</p>
+      <p class="note">Satu run per kondisi. Interval kepercayaan Wilson 95% dihitung dari 216 keputusan uji.</p>
+    </div>
+  </section>
+
+  <section id="ablasi" hidden>
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.1rem">Akurasi empat kondisi ablasi</h2>
+      <div id="ablasi-bars"></div>
+      <div class="table-scroll" style="margin-top:12px">
+        <table>
+          <thead><tr><th>Kondisi</th><th>Input</th><th>Augmentasi</th><th class="num">Akurasi</th><th class="num">Macro-F1</th><th class="num">Weighted F1</th><th class="num">Interval 95%</th><th class="num">Waktu latih</th></tr></thead>
+          <tbody id="ablasi-table"></tbody>
+        </table>
+      </div>
+      <p class="note">B1 dan B2 hanya terpaut dua klip (171 vs 169 dari 216). Selisih B4 terhadap B1 (3,24 poin, tujuh klip) berada dalam interval yang tumpang tindih, sehingga hanya dibaca sebagai tren.</p>
+    </div>
+  </section>
+
+  <section id="kelas" hidden>
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.1rem">F1 per emosi untuk B4 (semua 8 emosi)</h2>
+      <div id="kelas-bars"></div>
+      <p class="note">Happy memiliki F1 terendah karena klip angry, fearful, dan sad sering diberi label happy. Fearful memiliki recall terendah (72,4%).</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.1rem">Perubahan F1 B4 dibanding B1</h2>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Emosi</th><th class="num">Δ F1</th></tr></thead>
+        <tbody id="delta-table"></tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="kanal" hidden>
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.1rem">Skor relevansi kanal (Persamaan 11)</h2>
+      <p class="note">Skor per emosi, dinormalisasi per baris. Mel tertinggi untuk lima emosi, MFCC untuk neutral, sad, dan fearful. Nilai dihitung dari channel_importance.json.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Emosi</th><th>Kanal dengan skor tertinggi</th><th class="num">Skor Chroma</th><th class="num">Skor CQT</th></tr></thead>
+        <tbody id="kanal-table"></tbody>
+      </table>
+      </div>
+      <p class="note">Skor ini adalah panduan kasar kebergantungan kanal, bukan atribusi kausal.</p>
+    </div>
+  </section>
+
+  <section id="metode" hidden>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>Data.</strong> RAVDESS, 1.440 klip dari 24 aktor. Pembagian 70/15/15 dengan seed 42 (1.008 latih, 216 validasi, 216 uji).</li>
+        <li><strong>Spektrogram.</strong> Resampling 22.050 Hz, durasi 3 detik. Mel (128), MFCC (40), CQT (84), Chroma (12). Semua memakai frame 2048 dan hop 512.</li>
+        <li><strong>Peningkatan citra.</strong> CLAHE (clip 2.0, grid 8×8), lalu unsharp masking (σ = 1.0, α = 1.5).</li>
+        <li><strong>Fusi.</strong> Empat citra digabung menjadi tensor 224×224×4, lalu conv 1×1 mengubahnya menjadi 3 kanal.</li>
+        <li><strong>Model.</strong> ResNet50V2 → SE (r = 16) → BiGRU 64 unit per arah pada 49 posisi → dense 128 → softmax 8 kelas.</li>
+        <li><strong>Pelatihan.</strong> Tahap 1: backbone dibekukan, 30 epoch, lr 5×10⁻⁴. Tahap 2: 100 layer terakhir dibuka, maks. 100 epoch, lr 5×10⁻⁵. Adam, label smoothing 0,1.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="batas" hidden>
+    <div class="card">
+      <ul>
+        <li>Satu run per kondisi, sehingga selisih kecil belum bisa diuji secara statistik.</li>
+        <li>Prediksi per klip tidak disimpan, sehingga uji McNemar tidak bisa dilakukan.</li>
+        <li>Pembagian data per klip, bukan per aktor. Aktor yang sama bisa muncul di latih dan uji.</li>
+        <li>Peningkatan citra dan augmentasi selalu aktif bersamaan, sehingga kontribusi masing-masing belum terpisah.</li>
+        <li>B4 masih membaik saat batas 100 epoch tercapai.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Dibuat dari hasil Paper 2. Angka sesuai teks paper; semua nilai diambil dari arsip results.</footer>
+</div>
+
+<script>
+const ablasi = [{"k": "B1", "name": "Mel saja (mentah)", "input": "Mel", "aug": "Tidak", "acc": 79.17, "mf": 78.48, "wf": 79.28, "ci": "73,3–84,0", "t": 625}, {"k": "B2", "name": "Mel ditingkatkan", "input": "Mel", "aug": "Ya", "acc": 78.24, "mf": 76.81, "wf": 77.92, "ci": "72,3–83,2", "t": 825}, {"k": "B3", "name": "Empat kanal (mentah)", "input": "Empat kanal", "aug": "Tidak", "acc": 61.57, "mf": 59.04, "wf": 60.97, "ci": "54,9–67,8", "t": 542}, {"k": "B4", "name": "Empat kanal ditingkatkan", "input": "Empat kanal", "aug": "Ya", "acc": 82.41, "mf": 82.27, "wf": 82.5, "ci": "76,8–86,9", "t": 968}];
+const kelas = [["Neutral", 0.786, 0.667], ["Calm", 0.881, 0.815], ["Happy", 0.73, 0.698], ["Sad", 0.746, 0.764], ["Angry", 0.868, 0.815], ["Fearful", 0.778, 0.781], ["Disgust", 0.897, 0.881], ["Surprised", 0.897, 0.857]];
+const kanalRows = [["Neutral", 0.6388, 1.0, 0.1584, 0.5991], ["Calm", 1.0, 0.9163, 0.1323, 0.2153], ["Happy", 1.0, 0.9313, 0.1433, 0.2717], ["Sad", 0.7631, 1.0, 0.1438, 0.4291], ["Angry", 1.0, 0.8599, 0.131, 0.2835], ["Fearful", 0.7828, 1.0, 0.1253, 0.4386], ["Disgust", 1.0, 0.8766, 0.1329, 0.2524], ["Surprised", 1.0, 0.8052, 0.1167, 0.2809]];
+
+function bar(label, pct, max, text, hl) {
+  return `<div class="bar-row"><div class="name">${label}</div><div class="track"><div class="fill${hl?' hl':''}" style="width:${(pct/max*100).toFixed(1)}%"></div></div><div class="val">${text}</div></div>`;
+}
+document.getElementById('ablasi-bars').innerHTML = ablasi.map(r => bar(`${r.k} · ${r.name}`, r.acc, 100, r.acc.toFixed(2).replace('.',',') + '%', r.k==='B4')).join('');
+document.getElementById('ablasi-table').innerHTML = ablasi.map(r => `<tr><td>${r.k} · ${r.name}</td><td>${r.input}</td><td>${r.aug}</td><td class="num">${r.acc.toFixed(2).replace('.',',')}%</td><td class="num">${r.mf.toFixed(2).replace('.',',')}%</td><td class="num">${r.wf.toFixed(2).replace('.',',')}%</td><td class="num">${r.ci}</td><td class="num">${r.t} s</td></tr>`).join('');
+document.getElementById('kelas-bars').innerHTML = kelas.map(([n,f]) => bar(n, f, 1, f.toFixed(3).replace('.',','), f>=0.85)).join('');
+document.getElementById('delta-table').innerHTML = kelas.map(([n,b4,b1]) => { const x=(b4-b1); return `<tr><td>${n}</td><td class="num">${(x>=0?'+':'−')+Math.abs(x).toFixed(3).replace('.',',')}</td></tr>`; }).join('');
+document.getElementById('kanal-table').innerHTML = kanalRows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="num">${v.toFixed(2).replace('.',',')}</td>`).join('')}</tr>`).join('');
+
+const tabs = document.querySelectorAll('[role="tab"]');
+tabs.forEach(b => b.addEventListener('click', () => {
+  tabs.forEach(t => t.setAttribute('aria-selected', t === b ? 'true' : 'false'));
+  document.querySelectorAll('section').forEach(s => s.hidden = s.id !== b.dataset.tab);
+  history.replaceState(null, '', '#' + b.dataset.tab);
+}));
+const start = location.hash.slice(1);
+if (start && document.getElementById(start)) document.querySelector(`[data-tab="${start}"]`).click();
+</script>
+</body>
+</html>
